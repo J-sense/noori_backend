@@ -1,4 +1,5 @@
 import { NextFunction, Request, RequestHandler, Response } from "express";
+import AppError from "../errorHelpers/AppError";
 
 /**
  * Higher-order function to catch errors from async controller methods
@@ -9,11 +10,11 @@ export const catchAsync = (fn: RequestHandler) => {
     try {
       await fn(req, res, next);
     } catch (error) {
-      // If a global error middleware is set up, next(error) is typically called.
-      // Alternatively, handle with standard response:
-      res.status(500).json({
+      const statusCode = error instanceof AppError ? error.statusCode : 500;
+      res.status(statusCode).json({
         success: false,
-        message: "Something went wrong",
+        message:
+          error instanceof AppError ? error.message : "Something went wrong",
         error: error instanceof Error ? error.message : "Unknown error",
       });
     }

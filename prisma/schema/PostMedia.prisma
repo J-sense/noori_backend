@@ -1,0 +1,13 @@
+model PostMedia {
+    id        String    @id @default(cuid())
+    postId    String
+    url       String
+    type      MediaType @default(IMAGE)
+    order     Int       @default(0)
+    createdAt DateTime  @default(now())
+
+    post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+    @@index([postId])
+    @@map("post_media")
+}

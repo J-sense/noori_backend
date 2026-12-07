@@ -1,0 +1,24 @@
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PostVisibility {
+  PUBLIC
+  FOLLOWERS
+  ONLY_ME
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum ReactionType {
+  LIKE
+  LOVE
+  HAHA
+  WOW
+  SAD
+  ANGRY
+}

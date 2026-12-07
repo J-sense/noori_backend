@@ -24,7 +24,7 @@ pnpm-debug.log*
 # Prisma
 prisma/*.db
 prisma/*.db-journal
-generated/
+/generated/
 
 # Testing / coverage
 coverage/
@@ -53,3 +53,4 @@ desktop.ini
 *.seed
 tmp/
 temp/
+/generated/prisma
