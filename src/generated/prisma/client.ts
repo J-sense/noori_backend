@@ -77,10 +77,20 @@ export type Verification = Prisma.VerificationModel
  */
 export type Comment = Prisma.CommentModel
 /**
+ * Model Conversation
+ * 
+ */
+export type Conversation = Prisma.ConversationModel
+/**
  * Model Member
  * 
  */
 export type Member = Prisma.MemberModel
+/**
+ * Model Message
+ * 
+ */
+export type Message = Prisma.MessageModel
 /**
  * Model Reaction
  * 

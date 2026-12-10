@@ -1,21 +1,23 @@
 model User {
-    id            String    @id
-    name          String
-    email         String
-    emailVerified Boolean   @default(false)
-    image         String?
-    role          Role      @default(USER)
-    isBlocked     Boolean   @default(false)
-    bio           String?
-    createdAt     DateTime  @default(now())
-    updatedAt     DateTime  @updatedAt
-    sessions      Session[]
-    accounts      Account[]
-    member        Member?
-    posts         Post[]
-    comments      Comment[]
-    reactions     Reaction[]
-
+    id                 String         @id
+    name               String
+    email              String
+    emailVerified      Boolean        @default(false)
+    image              String?
+    role               Role           @default(USER)
+    isBlocked          Boolean        @default(false)
+    bio                String?
+    createdAt          DateTime       @default(now())
+    updatedAt          DateTime       @updatedAt
+    sessions           Session[]
+    accounts           Account[]
+    member             Member?
+    posts              Post[]
+    comments           Comment[]
+    reactions          Reaction[]
+    conversationsAsOne Conversation[] @relation("ParticipantOne")
+    conversationsAsTwo Conversation[] @relation("ParticipantTwo")
+    sentMessages       Message[]
 
     @@unique([email])
     @@map("user")

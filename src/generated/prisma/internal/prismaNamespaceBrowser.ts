@@ -58,7 +58,9 @@ export const ModelName = {
   Account: 'Account',
   Verification: 'Verification',
   Comment: 'Comment',
+  Conversation: 'Conversation',
   Member: 'Member',
+  Message: 'Message',
   Reaction: 'Reaction'
 } as const
 
@@ -184,6 +186,19 @@ export const CommentScalarFieldEnum = {
 export type CommentScalarFieldEnum = (typeof CommentScalarFieldEnum)[keyof typeof CommentScalarFieldEnum]
 
 
+export const ConversationScalarFieldEnum = {
+  id: 'id',
+  participantOneId: 'participantOneId',
+  participantTwoId: 'participantTwoId',
+  lastMessageText: 'lastMessageText',
+  lastMessageAt: 'lastMessageAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
 export const MemberScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -203,6 +218,20 @@ export const MemberScalarFieldEnum = {
 } as const
 
 export type MemberScalarFieldEnum = (typeof MemberScalarFieldEnum)[keyof typeof MemberScalarFieldEnum]
+
+
+export const MessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  senderId: 'senderId',
+  content: 'content',
+  isRead: 'isRead',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
 
 
 export const ReactionScalarFieldEnum = {
