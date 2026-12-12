@@ -1,65 +1,52 @@
 import { prisma } from "../../lib/prisma";
-import { ISendMessagePayload } from "./chat.interface";
 
-const sendMessage = async (senderId: string, payload: ISendMessagePayload) => {
-  const cleanContent = payload.content.trim();
-
-  if (!cleanContent) {
-    throw new Error("Message cannot be empty");
-  }
-  if (senderId === payload.receiverId) {
-    throw new Error("You cannot send a message to yourself");
+const createOrGetConversation = async (
+  currentUserId: string,
+  receiverId: string,
+) => {
+  if (currentUserId === receiverId) {
+    throw new Error("You cannot create a conversation with yourself.");
   }
   const receiver = await prisma.user.findUnique({
-    where: { id: payload.receiverId },
-    select: { id: true, isBlocked: true },
+    where: { id: receiverId },
+    select: { id: true },
   });
-  if (!receiver || receiver.isBlocked) {
-    throw new Error("Receiver not found or unavailable");
+  if (!receiver) {
+    throw new Error("Receiver not found.");
   }
   const [participantOneId, participantTwoId] = [
-    senderId,
-    payload.receiverId,
+    currentUserId,
+    receiverId,
   ].sort();
-  return prisma.$transaction(async (tx) => {
-    const conversation = await tx.conversation.upsert({
-      where: {
-        participantOneId_participantTwoId: {
-          participantOneId,
-          participantTwoId,
-        },
-      },
-      update: {
-        lastMessageText: cleanContent,
-        lastMessageAt: new Date(),
-      },
-      create: {
+  const existingConversation = await prisma.conversation.findUnique({
+    where: {
+      participantOneId_participantTwoId: {
         participantOneId,
         participantTwoId,
-        lastMessageText: cleanContent,
-        lastMessageAt: new Date(),
       },
-    });
-    const message = await tx.message.create({
-      data: {
-        conversationId: conversation.id,
-        senderId,
-        content: cleanContent,
-      },
-      include: {
-        sender: {
-          select: {
-            id: true,
-            name: true,
-            image: true,
-          },
-        },
-      },
-    });
-
-    return message;
+    },
+    include: {
+      participantOne: true,
+      participantTwo: true,
+    },
   });
+  if (existingConversation) {
+    return existingConversation;
+  }
+  // 5. Create new conversation
+  const conversation = await prisma.conversation.create({
+    data: {
+      participantOneId,
+      participantTwoId,
+    },
+    include: {
+      participantOne: true,
+      participantTwo: true,
+    },
+  });
+
+  return conversation;
 };
 export const chatService = {
-  sendMessage,
+  createOrGetConversation,
 };
