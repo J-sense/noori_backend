@@ -6,6 +6,7 @@ dotenv.config();
 
 interface EnvConfig {
   DATABASE_URL: string;
+  CLIENT_URL: string;
   BETTER_AUTH_SECRET: string;
   BETTER_AUTH_URL: string;
   ACCESS_TOKEN_SECRET: string;
@@ -36,6 +37,7 @@ const loadEnvVariables = (): EnvConfig => {
 
   return {
     DATABASE_URL: process.env.DATABASE_URL as string,
+    CLIENT_URL: process.env.CLIENT_URL ?? "http://localhost:5173",
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET as string,
     BETTER_AUTH_URL: process.env.BETTER_AUTH_URL as string,
     ACCESS_TOKEN_SECRET: process.env.ACCESS_TOKEN_SECRET as string,
