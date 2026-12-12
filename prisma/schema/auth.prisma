@@ -17,7 +17,7 @@ model User {
     reactions          Reaction[]
     conversationsAsOne Conversation[] @relation("ParticipantOne")
     conversationsAsTwo Conversation[] @relation("ParticipantTwo")
-    sentMessages       Message[]
+    sentMessages       Message[]      @relation("SentMessages")
 
     @@unique([email])
     @@map("user")
