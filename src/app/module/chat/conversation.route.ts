@@ -1,13 +1,9 @@
 import express from "express";
+import { conversationController } from "./conversation.controller";
 import { checkAuth } from "../../middleware/checkAuth";
-import { chatController } from "./chat.controller";
 
 const router = express.Router();
 
-router.post(
-  "/:receiverId",
-  checkAuth(),
-  chatController.createOrGetConversation,
-);
+router.get("/", checkAuth(), conversationController.getMyConversations);
 
 export const conversationRoutes = router;

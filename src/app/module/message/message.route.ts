@@ -6,4 +6,10 @@ const router = express.Router();
 
 router.post("/", checkAuth(), messageController.sendMessage);
 
+router.get(
+  "/:conversationId",
+  checkAuth(),
+  messageController.getConversationMessages,
+);
+
 export const messageRoutes = router;

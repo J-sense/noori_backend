@@ -23,6 +23,37 @@ const sendMessage = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getConversationMessages = catchAsync(
+  async (req: Request, res: Response) => {
+    const userId = req.user!.id;
+    const { conversationId } = req.params;
+
+    const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 20));
+
+    const cursor = req.query.cursor ? String(req.query.cursor) : undefined;
+
+    const result = await messageService.getConversationMessages(
+      conversationId as string,
+      userId,
+      limit,
+      cursor,
+    );
+
+    sendResponse(res, {
+      statusCode: httpStatus.OK,
+      success: true,
+      message: "Messages retrieved successfully.",
+      meta: {
+        page: 1,
+        limit: result.meta.limit,
+        total: result.data.length,
+      },
+      data: result.data,
+    });
+  },
+);
+
 export const messageController = {
   sendMessage,
+  getConversationMessages,
 };
