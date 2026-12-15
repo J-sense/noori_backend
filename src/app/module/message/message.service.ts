@@ -1,6 +1,7 @@
 import HttpStatus from "http-status";
 import AppError from "../../errorHelpers/AppError";
 import { prisma } from "../../lib/prisma";
+import { getIO } from "../../socket/chat.socket";
 
 const sendMessage = async (
   senderId: string,
@@ -30,7 +31,8 @@ const sendMessage = async (
     throw new AppError(HttpStatus.NOT_FOUND, "Receiver not found.");
   }
   const [participantOneId, participantTwoId] = [senderId, receiverId].sort();
-  return prisma.$transaction(async (tx) => {
+
+  const result = await prisma.$transaction(async (tx) => {
     const conversation = await tx.conversation.upsert({
       where: {
         participantOneId_participantTwoId: {
@@ -44,6 +46,7 @@ const sendMessage = async (
       },
       update: {},
     });
+
     const message = await tx.message.create({
       data: {
         conversationId: conversation.id,
@@ -51,6 +54,7 @@ const sendMessage = async (
         content: trimmedContent,
       },
     });
+
     const updatedConversation = await tx.conversation.update({
       where: {
         id: conversation.id,
@@ -60,11 +64,26 @@ const sendMessage = async (
         lastMessageAt: message.createdAt,
       },
     });
+
     return {
       conversation: updatedConversation,
       message,
     };
   });
+
+  // Emit event after successful database transaction
+  try {
+    const io = getIO();
+
+    io.to(`user:${receiverId}`).emit("new_message", {
+      conversation: result.conversation,
+      message: result.message,
+    });
+  } catch (error) {
+    console.error("Socket message delivery failed:", error);
+  }
+
+  return result;
 };
 const getConversationMessages = async (
   conversationId: string,

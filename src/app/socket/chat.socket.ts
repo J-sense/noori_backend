@@ -6,8 +6,11 @@ import { prisma } from "../lib/prisma";
 import { jwtUtils } from "../utils/jwt";
 import { envVars } from "../config/env";
 
+// Shared Socket.IO instance
+let io: Server | null = null;
+
 export const initializeSocket = (httpServer: HttpServer) => {
-  const io = new Server(httpServer, {
+  io = new Server(httpServer, {
     cors: {
       origin: envVars.CLIENT_URL,
       methods: ["GET", "POST"],
@@ -15,9 +18,9 @@ export const initializeSocket = (httpServer: HttpServer) => {
     },
   });
 
+  // Existing authentication middleware
   io.use(async (socket, next) => {
     try {
-      // Extract cookies from handshake headers
       const cookieHeader = socket.handshake.headers.cookie;
 
       if (!cookieHeader) {
@@ -26,7 +29,6 @@ export const initializeSocket = (httpServer: HttpServer) => {
 
       const cookies = parseCookie(cookieHeader);
 
-      // Verify Better Auth session
       const sessionToken = cookies["better-auth.session_token"];
 
       if (!sessionToken) {
@@ -36,13 +38,9 @@ export const initializeSocket = (httpServer: HttpServer) => {
       const session = await prisma.session.findFirst({
         where: {
           token: sessionToken,
-          expiresAt: {
-            gt: new Date(),
-          },
+          expiresAt: { gt: new Date() },
         },
-        include: {
-          user: true,
-        },
+        include: { user: true },
       });
 
       if (!session?.user) {
@@ -55,7 +53,6 @@ export const initializeSocket = (httpServer: HttpServer) => {
         return next(new Error("Unauthorized: User is blocked."));
       }
 
-      // Verify custom access token
       const accessToken = cookies["accessToken"];
 
       if (!accessToken) {
@@ -97,6 +94,15 @@ export const initializeSocket = (httpServer: HttpServer) => {
       console.log(`User disconnected: ${userId}`);
     });
   });
+
+  return io;
+};
+
+// Access the initialized Socket.IO instance
+export const getIO = (): Server => {
+  if (!io) {
+    throw new Error("Socket.IO has not been initialized.");
+  }
 
   return io;
 };
