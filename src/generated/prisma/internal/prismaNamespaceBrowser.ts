@@ -59,6 +59,8 @@ export const ModelName = {
   Verification: 'Verification',
   Comment: 'Comment',
   Conversation: 'Conversation',
+  DeliverySlotTemplate: 'DeliverySlotTemplate',
+  DeliverySlot: 'DeliverySlot',
   Member: 'Member',
   Message: 'Message',
   Reaction: 'Reaction'
@@ -197,6 +199,34 @@ export const ConversationScalarFieldEnum = {
 } as const
 
 export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
+export const DeliverySlotTemplateScalarFieldEnum = {
+  id: 'id',
+  startHour: 'startHour',
+  endHour: 'endHour',
+  capacity: 'capacity',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DeliverySlotTemplateScalarFieldEnum = (typeof DeliverySlotTemplateScalarFieldEnum)[keyof typeof DeliverySlotTemplateScalarFieldEnum]
+
+
+export const DeliverySlotScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  capacity: 'capacity',
+  bookedCount: 'bookedCount',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DeliverySlotScalarFieldEnum = (typeof DeliverySlotScalarFieldEnum)[keyof typeof DeliverySlotScalarFieldEnum]
 
 
 export const MemberScalarFieldEnum = {

@@ -405,6 +405,8 @@ export const ModelName = {
   Verification: 'Verification',
   Comment: 'Comment',
   Conversation: 'Conversation',
+  DeliverySlotTemplate: 'DeliverySlotTemplate',
+  DeliverySlot: 'DeliverySlot',
   Member: 'Member',
   Message: 'Message',
   Reaction: 'Reaction'
@@ -423,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "post" | "postMedia" | "user" | "session" | "account" | "verification" | "comment" | "conversation" | "member" | "message" | "reaction"
+    modelProps: "post" | "postMedia" | "user" | "session" | "account" | "verification" | "comment" | "conversation" | "deliverySlotTemplate" | "deliverySlot" | "member" | "message" | "reaction"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1019,6 +1021,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DeliverySlotTemplate: {
+      payload: Prisma.$DeliverySlotTemplatePayload<ExtArgs>
+      fields: Prisma.DeliverySlotTemplateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DeliverySlotTemplateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DeliverySlotTemplateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload>
+        }
+        findFirst: {
+          args: Prisma.DeliverySlotTemplateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DeliverySlotTemplateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload>
+        }
+        findMany: {
+          args: Prisma.DeliverySlotTemplateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload>[]
+        }
+        create: {
+          args: Prisma.DeliverySlotTemplateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload>
+        }
+        createMany: {
+          args: Prisma.DeliverySlotTemplateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DeliverySlotTemplateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload>[]
+        }
+        delete: {
+          args: Prisma.DeliverySlotTemplateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload>
+        }
+        update: {
+          args: Prisma.DeliverySlotTemplateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload>
+        }
+        deleteMany: {
+          args: Prisma.DeliverySlotTemplateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DeliverySlotTemplateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DeliverySlotTemplateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload>[]
+        }
+        upsert: {
+          args: Prisma.DeliverySlotTemplateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotTemplatePayload>
+        }
+        aggregate: {
+          args: Prisma.DeliverySlotTemplateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDeliverySlotTemplate>
+        }
+        groupBy: {
+          args: Prisma.DeliverySlotTemplateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DeliverySlotTemplateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DeliverySlotTemplateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DeliverySlotTemplateCountAggregateOutputType> | number
+        }
+      }
+    }
+    DeliverySlot: {
+      payload: Prisma.$DeliverySlotPayload<ExtArgs>
+      fields: Prisma.DeliverySlotFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DeliverySlotFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DeliverySlotFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload>
+        }
+        findFirst: {
+          args: Prisma.DeliverySlotFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DeliverySlotFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload>
+        }
+        findMany: {
+          args: Prisma.DeliverySlotFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload>[]
+        }
+        create: {
+          args: Prisma.DeliverySlotCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload>
+        }
+        createMany: {
+          args: Prisma.DeliverySlotCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DeliverySlotCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload>[]
+        }
+        delete: {
+          args: Prisma.DeliverySlotDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload>
+        }
+        update: {
+          args: Prisma.DeliverySlotUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload>
+        }
+        deleteMany: {
+          args: Prisma.DeliverySlotDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DeliverySlotUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DeliverySlotUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload>[]
+        }
+        upsert: {
+          args: Prisma.DeliverySlotUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliverySlotPayload>
+        }
+        aggregate: {
+          args: Prisma.DeliverySlotAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDeliverySlot>
+        }
+        groupBy: {
+          args: Prisma.DeliverySlotGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DeliverySlotGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DeliverySlotCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DeliverySlotCountAggregateOutputType> | number
+        }
+      }
+    }
     Member: {
       payload: Prisma.$MemberPayload<ExtArgs>
       fields: Prisma.MemberFieldRefs
@@ -1399,6 +1549,34 @@ export const ConversationScalarFieldEnum = {
 export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
 
 
+export const DeliverySlotTemplateScalarFieldEnum = {
+  id: 'id',
+  startHour: 'startHour',
+  endHour: 'endHour',
+  capacity: 'capacity',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DeliverySlotTemplateScalarFieldEnum = (typeof DeliverySlotTemplateScalarFieldEnum)[keyof typeof DeliverySlotTemplateScalarFieldEnum]
+
+
+export const DeliverySlotScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  capacity: 'capacity',
+  bookedCount: 'bookedCount',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DeliverySlotScalarFieldEnum = (typeof DeliverySlotScalarFieldEnum)[keyof typeof DeliverySlotScalarFieldEnum]
+
+
 export const MemberScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1754,6 +1932,8 @@ export type GlobalOmitConfig = {
   verification?: Prisma.VerificationOmit
   comment?: Prisma.CommentOmit
   conversation?: Prisma.ConversationOmit
+  deliverySlotTemplate?: Prisma.DeliverySlotTemplateOmit
+  deliverySlot?: Prisma.DeliverySlotOmit
   member?: Prisma.MemberOmit
   message?: Prisma.MessageOmit
   reaction?: Prisma.ReactionOmit

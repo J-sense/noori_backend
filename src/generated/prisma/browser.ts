@@ -58,6 +58,16 @@ export type Comment = Prisma.CommentModel
  */
 export type Conversation = Prisma.ConversationModel
 /**
+ * Model DeliverySlotTemplate
+ * 
+ */
+export type DeliverySlotTemplate = Prisma.DeliverySlotTemplateModel
+/**
+ * Model DeliverySlot
+ * 
+ */
+export type DeliverySlot = Prisma.DeliverySlotModel
+/**
  * Model Member
  * 
  */
